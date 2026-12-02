@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ID Card Generator</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- HTML2Canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <header>
+        <div class="logo">ID<span>GEN</span></div>
+        <h1>ID Card Generator</h1>
+        <p>Create a professional ID card instantly</p>
+    </header>
+
+    <main>
+
+        <!-- Form Section -->
+        <section class="form-section">
+
+            <h2>Enter Details</h2>
+
+            <form id="idForm">
+
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter full name"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label>ID Number</label>
+                    <input
+                        type="text"
+                        id="idNumber"
+                        placeholder="e.g. STU2026001"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label>Department</label>
+                    <input
+                        type="text"
+                        id="department"
+                        placeholder="e.g. Computer Science"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label>Designation</label>
+                    <input
+                        type="text"
+                        id="designation"
+                        placeholder="e.g. Student"
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <input
+                        type="text"
+                        id="phone"
+                        placeholder="Enter phone number"
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="example@email.com"
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label>Blood Group</label>
+
+                    <select id="blood">
+                        <option value="">Select Blood Group</option>
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Profile Photo</label>
+
+                    <input
+                        type="file"
+                        id="photo"
+                        accept="image/*"
+                    >
+                </div>
+
+                <div class="buttons">
+
+                    <button type="button" id="generateBtn">
+                        Generate Card
+                    </button>
+
+                    <button type="button" id="resetBtn" class="reset">
+                        Reset
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- Preview Section -->
+        <section class="preview-section">
+
+            <h2>Live Preview</h2>
+
+            <div id="idCard" class="id-card">
+
+                <!-- Card Header -->
+                <div class="card-header">
+
+                    <div class="institution-logo">
+                        ID
+                    </div>
+
+                    <div>
+                        <h3 id="cardInstitution">
+                            YOUR INSTITUTION
+                        </h3>
+
+                        <p>
+                            IDENTITY CARD
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Profile -->
+                <div class="profile-section">
+
+                    <div class="photo-container">
+
+                        <img
+                            id="cardPhoto"
+                            src="https://via.placeholder.com/150"
+                            alt="Profile Photo"
+                        >
+
+                    </div>
+
+                    <h2 id="cardName">
+                        Your Name
+                    </h2>
+
+                    <p id="cardDesignation">
+                        Student
+                    </p>
+
+                </div>
+
+
+                <!-- Details -->
+                <div class="details">
+
+                    <div>
+                        <span>ID NO.</span>
+                        <strong id="cardId">
+                            STU000000
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>DEPARTMENT</span>
+                        <strong id="cardDepartment">
+                            Computer Science
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>PHONE</span>
+                        <strong id="cardPhone">
+                            +91 XXXXX XXXXX
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>EMAIL</span>
+                        <strong id="cardEmail">
+                            example@email.com
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>BLOOD GROUP</span>
+                        <strong id="cardBlood">
+                            O+
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <!-- Footer -->
+                <div class="card-footer">
+
+                    <div>
+                        <span>VALIDITY</span>
+                        <strong>2026 - 2027</strong>
+                    </div>
+
+                    <div class="signature">
+                        Authorized Signature
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Download -->
+            <div class="download-area">
+
+                <button id="downloadBtn">
+                    Download ID Card
+                </button>
+
+                <button id="printBtn">
+                    Print Card
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 ID Card Generator | Created with HTML, CSS & JavaScript</p>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
